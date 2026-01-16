@@ -1,17 +1,23 @@
 import styled, { css } from "styled-components";
 
-const Button = ({ children, disabled, onClick, variant, ...rest }) => (
-  <StyledButton
-    disabled={disabled}
-    onClick={onClick}
-    variant={variant}
-    {...rest}
-  >
-    {children}
-  </StyledButton>
-);
-
-export default Button;
+export default function Button({
+  children,
+  disabled,
+  onClick,
+  variant,
+  ...rest
+}) {
+  return (
+    <StyledButton
+      disabled={disabled}
+      onClick={onClick}
+      $variant={variant}
+      {...rest}
+    >
+      {children}
+    </StyledButton>
+  );
+}
 
 const StyledButton = styled.button`
   padding: 16px;
@@ -20,8 +26,8 @@ const StyledButton = styled.button`
   cursor: pointer;
   transition: all 0.2s ease;
 
-  ${({ variant }) =>
-    variant === "purple" &&
+  ${({ $variant }) =>
+    $variant === "purple" &&
     css`
       background-color: #4a026b;
       color: white;
@@ -35,8 +41,8 @@ const StyledButton = styled.button`
       }
     `}
 
-  ${({ variant }) =>
-    variant === "white" &&
+  ${({ $variant }) =>
+    $variant === "white" &&
     css`
       background-color: white;
       color: black;

@@ -1,20 +1,25 @@
 import styled from "styled-components";
+export default function ExpenseItem({ date, title, amount }) {
+  const formattedDate = {
+    month: date.toLocaleString("ru-RU", { month: "long" }),
+    year: date.getFullYear(),
+    date: date.getDate(),
+  };
 
-const ExpenseItem = ({ date, title, amount }) => (
-  <StyledItem>
-    <StyledDateBox>
-      <StyledMonth>{date.month}</StyledMonth>
-      <StyledYear>{date.year}</StyledYear>
-      <StyledDay>{date.day}</StyledDay>
-    </StyledDateBox>
+  return (
+    <StyledItem>
+      <StyledDateBox>
+        <StyledMonth>{formattedDate.month}</StyledMonth>
+        <StyledYear>{formattedDate.year}</StyledYear>
+        <StyledDay>{formattedDate.date}</StyledDay>
+      </StyledDateBox>
 
-    <StyledTitle>{title}</StyledTitle>
+      <StyledTitle>{title}</StyledTitle>
 
-    <StyledAmount>${amount}</StyledAmount>
-  </StyledItem>
-);
-
-export default ExpenseItem;
+      <StyledAmount>${amount}</StyledAmount>
+    </StyledItem>
+  );
+}
 
 const StyledItem = styled.div`
   display: flex;
@@ -26,6 +31,7 @@ const StyledItem = styled.div`
   gap: 20px;
 
   width: 748px;
+  margin: 20px 0;
 `;
 
 const StyledDateBox = styled.div`

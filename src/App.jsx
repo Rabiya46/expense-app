@@ -1,12 +1,18 @@
+import styled from "styled-components";
 import "./App.css";
 import AddProduct from "./components/AddProduct";
 
-const App = () => {
+export default function App() {
   return (
-    <div>
+    <StyledApp>
       <AddProduct />
-    </div>
+    </StyledApp>
   );
-};
+}
 
-export default App;
+const StyledApp = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;

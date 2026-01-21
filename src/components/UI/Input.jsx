@@ -1,17 +1,24 @@
 import styled, { css } from "styled-components";
 
-const Input = ({ type, placeholder, value, error, onChange, ...rest }) => (
-  <StyledInput
-    type={type}
-    placeholder={placeholder}
-    value={value}
-    error={error}
-    onChange={onChange}
-    {...rest}
-  />
-);
-
-export default Input;
+export default function Input({
+  type,
+  placeholder,
+  value,
+  error,
+  onChange,
+  ...rest
+}) {
+  return (
+    <StyledInput
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      error={error}
+      onChange={onChange}
+      {...rest}
+    />
+  );
+}
 
 const StyledInput = styled.input`
   padding: 10px 12px;

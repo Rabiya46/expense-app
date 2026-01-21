@@ -1,36 +1,69 @@
 import styled from "styled-components";
 import Input from "./UI/Input";
 import Button from "./UI/Button";
+import { useState } from "react";
 
-const ExpenseForm = ({ onClose }) => {
+export default function ExpenseForm({ onClose, onSubmit }) {
+  const [title, setTitle] = useState("");
+  const [amount, setAmount] = useState("");
+  const [date, setDate] = useState("");
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+
+    if (!title.trim() && !amount && !date) {
+      alert("Заполните все поля");
+      return;
+    }
+
+    const expenseData = {
+      title: title.trim(),
+      amount: +amount,
+      date: new Date(date),
+      id: crypto.randomUUID(),
+    };
+
+    onSubmit(expenseData);
+
+    setTitle("");
+    setAmount("");
+    setDate("");
+  };
+
   return (
-    <StyledForm>
+    <StyledForm onSubmit={submitHandler}>
       <StyledRow>
         <StyledField>
           <StyledLabel htmlFor="title">Заголовок</StyledLabel>
-
           <Input
+            id="title"
             type="text"
             placeholder="Напишите название расхода"
-            id="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
           />
         </StyledField>
 
         <StyledField>
           <StyledLabel htmlFor="amount">Количество</StyledLabel>
-
           <Input
+            id="amount"
             type="number"
             placeholder="Введите сколько вы потратили"
-            id="amount"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
           />
         </StyledField>
       </StyledRow>
 
       <StyledField>
         <StyledLabel htmlFor="date">Датировать</StyledLabel>
-
-        <Input type="date" id="date" />
+        <Input
+          id="date"
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
       </StyledField>
 
       <StyledActions>
@@ -38,21 +71,19 @@ const ExpenseForm = ({ onClose }) => {
           Отмена
         </Button>
 
-        <Button variant="purple" type="button">
+        <Button variant="purple" type="submit">
           Добавить расходы
         </Button>
       </StyledActions>
     </StyledForm>
   );
-};
-
-export default ExpenseForm;
+}
 
 const StyledForm = styled.form`
   background-color: #ad9be9;
   padding: 24px;
   border-radius: 12px;
-  width: 748px;
+  width: 780px;
 `;
 
 const StyledRow = styled.div`
